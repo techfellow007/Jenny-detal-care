@@ -12,19 +12,39 @@ A modern dental clinic website built with React and Vite for a patient-friendly,
 
 ## Run locally
 
+1. Open a terminal in the project folder:
+
 ```bash
 cd "c:\Users\Dell\Desktop\Projects\jenny-dental-care"
+```
+
+2. Install dependencies:
+
+```bash
 npm install
+```
+
+3. Start the app:
+
+```bash
 npm run dev -- --host 0.0.0.0
 ```
 
-Then open:
+4. Open the app in your browser:
 
 ```text
 http://localhost:5173/
 ```
 
-If port 5173 is busy, Vite may use another port such as 5174 or 4173.
+If port 5173 is already in use by another app, Vite will automatically choose another port such as 5174 or 4173. In that case, use the URL shown in the terminal output.
+
+Example:
+
+```text
+Local: http://localhost:5174/
+```
+
+To stop the app later, press `Ctrl + C` in the terminal.
 
 ## Production build
 
