@@ -38,5 +38,60 @@ export const TESTIMONIALS_DATA = [
     date: '2 months ago',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop',
     comment: 'Dr. Sophia Chen is magic with children! My 6-year-old son used to cry at the mention of a dentist, but now he actually gets excited for his checkups. Thank you Jenny Dental Care!'
+  },
+  {
+    id: 5,
+    name: 'Dr. Anjali Rao',
+    title: 'Pediatrician',
+    treatment: 'Root Canal Treatment',
+    doctor: 'Dr. Jenny Wilson',
+    rating: 5,
+    date: '1 week ago',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop',
+    comment: 'As a fellow clinician, I notice sterilization protocol immediately, and this practice is spotless. My root canal was completely painless and finished in a single visit. I now refer my own patients here.'
+  },
+  {
+    id: 6,
+    name: 'Rohit Malhotra',
+    title: 'Startup Founder',
+    treatment: 'Full Mouth Rehabilitation',
+    doctor: 'Dr. Marcus Vance',
+    rating: 5,
+    date: '5 days ago',
+    avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop',
+    comment: "I run on back-to-back meetings, so I needed a clinic that respects my schedule. Dr. Vance mapped out my entire rehabilitation plan in one consult and every appointment since has started on time. Zero excuses, great results."
+  },
+  {
+    id: 7,
+    name: 'Priya Nair',
+    title: 'Marketing Director',
+    treatment: 'Cosmetic Smile Makeover',
+    doctor: 'Dr. Jenny Wilson',
+    rating: 5,
+    date: '3 days ago',
+    avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=200&auto=format&fit=crop',
+    comment: "I present to clients on camera every week, so my smile matters for my career. The makeover Dr. Wilson designed looks completely natural, not 'done'. Colleagues keep asking if I've changed something about my whole look."
+  },
+  {
+    id: 8,
+    name: 'Vikram Shah',
+    title: 'Chartered Accountant',
+    treatment: 'Emergency Tooth Extraction',
+    doctor: 'Dr. Marcus Vance',
+    rating: 5,
+    date: '4 months ago',
+    avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop',
+    comment: "Chipped a molar right before a client deadline and called in a panic. The front desk squeezed me in same-day and Dr. Vance had it sorted within the hour. This is the clinic I recommend to everyone at my firm now."
+  },
+  {
+    id: 9,
+    name: 'Anita Desai',
+    title: 'School Principal',
+    treatment: 'Family Hygiene Program',
+    doctor: 'Dr. Sophia Chen',
+    rating: 5,
+    date: '6 weeks ago',
+    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop',
+    comment: "I bring my whole family here now, from my youngest at age 5 to my mother-in-law. Dr. Chen genuinely enjoys working with children, and the hygienists never make anyone feel rushed. That kind of consistency is rare."
   }
 ];
