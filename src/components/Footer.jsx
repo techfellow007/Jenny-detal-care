@@ -61,7 +61,7 @@ export default function Footer({ onOpenBooking }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Phone size={16} color="var(--primary)" />
-                <a href="tel:+916269909597" style={{ color: 'var(--text-muted)' }}>+91 62699 09597</a>
+                <a href="tel:+917415174819" style={{ color: 'var(--text-muted)' }}>+91 74151 74819</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mail size={16} color="var(--primary)" />

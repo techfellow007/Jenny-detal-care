@@ -116,7 +116,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <strong style={{ display: 'block', fontSize: '0.95rem' }}>Phone</strong>
-                  <a href="tel:+916269909597" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>+91 62699 09597</a>
+                  <a href="tel:+917415174819" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>+91 74151 74819</a>
                 </div>
               </div>
 
