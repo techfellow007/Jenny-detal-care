@@ -12,7 +12,7 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking, onOpenTracke
           <div className="top-bar-left">
             <div className="top-info-item">
               <Phone size={14} className="text-primary" />
-              <span>Call Now: <strong>+91 62699 09597</strong></span>
+              <span>Call Now: <strong>+91 74151 74819</strong></span>
             </div>
             <div className="top-info-item">
               <Clock size={14} className="text-primary" />

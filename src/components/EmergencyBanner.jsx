@@ -18,12 +18,12 @@ export default function EmergencyBanner({ onOpenBooking }) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <a
-            href="tel:+916269909597"
+            href="tel:+917415174819"
             className="btn btn-sm"
             style={{ backgroundColor: '#ffffff', color: '#be123c', fontWeight: '700' }}
           >
             <Phone size={16} />
-            Call Now: +91 62699 09597
+            Call Now: +91 74151 74819
           </a>
           <button
             className="btn btn-sm"
