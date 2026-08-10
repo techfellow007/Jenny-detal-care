@@ -26,6 +26,22 @@ export default function ContactSection() {
     localStorage.setItem('jenny_dental_messages', JSON.stringify([messageRecord, ...existingMessages]));
 
     try {
+      const response = await fetch('http://localhost:5000/api/enquiries', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(messageRecord)
+      });
+
+      if (!response.ok) {
+        throw new Error('Enquiry API request failed');
+      }
+    } catch (error) {
+      console.warn('Backend enquiry save failed, continuing in demo mode.', error);
+    }
+
+    try {
       if (canSendEmail() && window.emailjs) {
         await window.emailjs.send(
           EMAILJS_CONFIG.serviceId,

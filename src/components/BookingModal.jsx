@@ -73,9 +73,24 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
         createdAt: new Date().toISOString()
       };
 
-      // Save to localStorage
       const existing = JSON.parse(localStorage.getItem('jenny_dental_appointments') || '[]');
       localStorage.setItem('jenny_dental_appointments', JSON.stringify([bookingData, ...existing]));
+
+      try {
+        const response = await fetch('http://localhost:5000/api/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bookingData)
+        });
+
+        if (!response.ok) {
+          throw new Error('Booking API request failed');
+        }
+      } catch (error) {
+        console.warn('Backend booking save failed, continuing in demo mode.', error);
+      }
 
       try {
         if (canSendEmail() && window.emailjs) {
