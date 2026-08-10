@@ -133,6 +133,11 @@ export default function Testimonials() {
                   <img src={item.avatar} alt={item.name} className="testimonial-avatar" />
                   <div>
                     <h4 style={{ fontSize: '1.05rem' }}>{item.name}</h4>
+                    {item.title && (
+                      <span style={{ display: 'block', fontSize: '0.78rem', color: 'var(--text-light)' }}>
+                        {item.title}
+                      </span>
+                    )}
                     <span style={{ fontSize: '0.8rem', color: 'var(--primary)', fontWeight: '600' }}>
                       {item.treatment}
                     </span>
