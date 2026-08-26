@@ -5,7 +5,7 @@ export default function Hero({ onOpenBooking, onStartQuiz }) {
   return (
     <section className="hero">
       <div className="container hero-grid">
-        <div>
+        <div className="hero-animate-text">
           <div className="hero-badge">
             <Sparkles size={16} />
             <span>Gentle, Patient-Focused Dentistry</span>
@@ -60,7 +60,7 @@ export default function Hero({ onOpenBooking, onStartQuiz }) {
           </div>
         </div>
 
-        <div className="hero-media">
+        <div className="hero-media hero-animate-media">
           <div className="hero-image-wrapper">
             <img src="/hero_dental_clinic.png" alt="Jenny Dental Care Clinic & Specialist" />
           </div>
