@@ -10,7 +10,7 @@ export const DOCTORS_DATA = [
     specialties: ['General Dentistry', 'Smile Makeovers', 'Full Mouth Rehabilitation'],
     workDays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     bio: 'Dr. Preeti Kaushal leads the clinic with compassionate family dentistry and personalized treatment planning.',
-    image: '/dr_jenny_wilson.png',
+    image: '/dr_preethi_kaushal.png',
     featured: true
   }
 ];

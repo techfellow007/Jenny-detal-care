@@ -1,6 +1,8 @@
 import React from 'react';
 import { Sparkles, Phone, Mail, MapPin, Heart, Calendar } from 'lucide-react';
 
+const GOOGLE_MAPS_URL = 'https://www.google.com/maps?rlz=1C1GCEA_enIN1169IN1169&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXkannkA_WI5MQYwUvM8tELa&daddr=7/8,+Parsi+Mohalla+Main+Rd,+Ushaganj,+Chhawni,+Indore,+Madhya+Pradesh+452001';
+
 export default function Footer({ onOpenBooking }) {
   return (
     <footer className="footer">
@@ -31,8 +33,6 @@ export default function Footer({ onOpenBooking }) {
             <ul className="footer-links">
               <li><a href="#services">Services & Pricing</a></li>
               <li><a href="#transformations">Smile Transformations</a></li>
-              <li><a href="#quiz">1-Min Smile Quiz</a></li>
-              <li><a href="#estimator">Insurance Estimator</a></li>
               <li><a href="#doctors">Our Specialists</a></li>
               <li><a href="#contact">Hours & Directions</a></li>
             </ul>
@@ -69,7 +69,9 @@ export default function Footer({ onOpenBooking }) {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <MapPin size={16} color="var(--primary)" />
-                <span>Parsi Mohalla, Chhawni, A.B. Road, Indore</span>
+                <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)' }}>
+                  Parsi Mohalla, Chhawni, A.B. Road, Indore
+                </a>
               </div>
             </div>
           </div>

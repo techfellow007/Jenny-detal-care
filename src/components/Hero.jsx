@@ -1,7 +1,7 @@
 import React from 'react';
-import { Calendar, Sparkles, ShieldCheck, Star, Award, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Calendar, Sparkles, ShieldCheck, Star, Award, CheckCircle2 } from 'lucide-react';
 
-export default function Hero({ onOpenBooking, onStartQuiz }) {
+export default function Hero({ onOpenBooking }) {
   return (
     <section className="hero">
       <div className="container hero-grid">
@@ -22,10 +22,6 @@ export default function Hero({ onOpenBooking, onStartQuiz }) {
             <button className="btn btn-primary btn-lg" onClick={() => onOpenBooking()}>
               <Calendar size={20} />
               Book Your Visit Now
-            </button>
-            <button className="btn btn-secondary btn-lg" onClick={onStartQuiz}>
-              <Sparkles size={18} />
-              Take 1-Min Smile Quiz
             </button>
           </div>
 
@@ -54,8 +50,8 @@ export default function Hero({ onOpenBooking, onStartQuiz }) {
               <p>Happy Patients</p>
             </div>
             <div className="stat-item">
-              <h4>4.9<Star size={18} fill="#F59E0B" color="#F59E0B" style={{ marginLeft: '4px' }} /></h4>
-              <p>500+ Google Reviews</p>
+              <h4>5.0<Star size={18} fill="#F59E0B" color="#F59E0B" style={{ marginLeft: '4px' }} /></h4>
+              <p>3 Google Reviews</p>
             </div>
           </div>
         </div>
