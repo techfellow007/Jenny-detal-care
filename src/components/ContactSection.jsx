@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import { getClinicStatus } from '../utils/timeUtils';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Globe, Navigation, Star } from 'lucide-react';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
 import { getApiUrl } from '../config/api';
+
+const GOOGLE_MAPS_URL = 'https://www.google.com/maps?rlz=1C1GCEA_enIN1169IN1169&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXkannkA_WI5MQYwUvM8tELa&daddr=7/8,+Parsi+Mohalla+Main+Rd,+Ushaganj,+Chhawni,+Indore,+Madhya+Pradesh+452001';
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/search?q=jenny+dental+care+INDORE&rlz=1C1GCEA_enIN1169IN1169&oq=Jenny+dental&gs_lcrp=EgZjaHJvbWUqCAgBEEUYJxg7MgYIABBFGDkyCAgBEEUYJxg7MggIAhBFGCcYOzIHCAMQABiABDIKCAQQABgKGBYYHjIGCAUQRRg8MgYIBhBFGDwyBggHEEUYPdIBCDYyMzdqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x3962fd00799e1a79:0xda42b43cf3523006,1,,,';
 
 export default function ContactSection() {
   const clinicStatus = getClinicStatus();
@@ -107,8 +110,25 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <strong style={{ display: 'block', fontSize: '0.95rem' }}>Address</strong>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>7/8, Parsi Mohalla, Chhawni, A.B. Road, Opp. Govindram Seksariya Girls Hostel, Indore (M.P.)</span>
+                  <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                    7/8, Parsi Mohalla, Chhawni, A.B. Road, Opp. Govindram Seksariya Girls Hostel, Indore (M.P.)
+                  </a>
                 </div>
+              </div>
+
+              <div className="clinic-actions" aria-label="Google business links">
+                <a className="btn btn-secondary btn-sm" href="/" aria-label="Open Jenny Dental Care website">
+                  <Globe size={16} />
+                  Website
+                </a>
+                <a className="btn btn-secondary btn-sm" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer">
+                  <Navigation size={16} />
+                  Directions
+                </a>
+                <a className="btn btn-secondary btn-sm" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">
+                  <Star size={16} />
+                  Google Reviews
+                </a>
               </div>
 
               <div style={{ display: 'flex', gap: '1rem' }}>

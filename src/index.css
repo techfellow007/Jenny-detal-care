@@ -369,12 +369,6 @@ img {
   border-radius: 2px;
 }
 
-.mobile-toggle {
-  display: none;
-  font-size: 1.5rem;
-  color: var(--text-main);
-}
-
 /* Hero Section */
 .hero {
   position: relative;
@@ -893,19 +887,6 @@ img {
   background-color: var(--primary-light);
 }
 
-/* Insurance Estimator */
-.estimator-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: center;
-  background-color: var(--bg-surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  padding: 3rem;
-  box-shadow: var(--shadow-md);
-}
-
 .form-group {
   margin-bottom: 1.5rem;
 }
@@ -934,21 +915,6 @@ img {
 .form-select:focus, .form-input:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-light);
-}
-
-.result-box {
-  background: linear-gradient(135deg, var(--bg-alt), var(--primary-light));
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  border: 1px solid var(--border);
-  text-align: center;
-}
-
-.cost-display {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--primary);
-  margin: 0.5rem 0;
 }
 
 /* Doctor / Team Section */
@@ -1074,6 +1040,18 @@ img {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
+}
+
+.clinic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: -0.25rem 0 0.25rem 3.5rem;
+}
+
+.clinic-actions .btn {
+  flex: 1 1 120px;
+  justify-content: center;
 }
 
 .hours-table {
@@ -1341,110 +1319,6 @@ img {
   z-index: 1;
 }
 
-/* ====== Mobile Overlay Menu ====== */
-.mobile-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.mobile-menu-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.mobile-menu-overlay .mobile-menu-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.5rem;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  font-size: 1.5rem;
-  z-index: 1001;
-  transition: all var(--transition-fast);
-}
-
-.mobile-menu-overlay .mobile-menu-close:hover {
-  background-color: var(--accent-rose-light);
-  color: var(--accent-rose);
-}
-
-.mobile-menu-links {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  list-style: none;
-  padding: 0;
-}
-
-.mobile-menu-links a {
-  display: block;
-  padding: 1rem 2rem;
-  font-size: 1.35rem;
-  font-weight: 600;
-  font-family: var(--font-heading);
-  color: var(--text-main);
-  transition: all var(--transition-fast);
-  border-radius: var(--radius-md);
-  text-align: center;
-  min-width: 260px;
-}
-
-.mobile-menu-links a:hover {
-  color: var(--primary);
-  background-color: var(--primary-light);
-}
-
-.mobile-menu-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 2rem;
-  width: 260px;
-}
-
-.mobile-menu-actions .btn {
-  width: 100%;
-  justify-content: center;
-}
-
-/* Animated link entrance in mobile menu */
-.mobile-menu-overlay.open .mobile-menu-links a,
-.mobile-menu-overlay.open .mobile-menu-actions .btn {
-  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  opacity: 0;
-}
-
-.mobile-menu-overlay.open .mobile-menu-links a:nth-child(1) { animation-delay: 0.05s; }
-.mobile-menu-overlay.open .mobile-menu-links a:nth-child(2) { animation-delay: 0.1s; }
-.mobile-menu-overlay.open .mobile-menu-links a:nth-child(3) { animation-delay: 0.15s; }
-.mobile-menu-overlay.open .mobile-menu-links a:nth-child(4) { animation-delay: 0.2s; }
-.mobile-menu-overlay.open .mobile-menu-links a:nth-child(5) { animation-delay: 0.25s; }
-.mobile-menu-overlay.open .mobile-menu-actions .btn:nth-child(1) { animation-delay: 0.3s; }
-.mobile-menu-overlay.open .mobile-menu-actions .btn:nth-child(2) { animation-delay: 0.35s; }
-
 /* ====== Responsive Media Queries ====== */
 
 /* Large desktops */
@@ -1461,7 +1335,7 @@ img {
   .hero-title { font-size: 2.8rem; }
   .hero-image-wrapper img { height: 400px; }
   
-  .contact-grid, .estimator-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   
   .services-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
@@ -1479,7 +1353,6 @@ img {
 /* Tablets portrait & large phones */
 @media (max-width: 768px) {
   .nav-links { display: none; }
-  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
   .top-bar { display: none; }
   
   .header .btn-secondary.btn-sm { display: none; }
@@ -1512,8 +1385,6 @@ img {
   .quiz-card { padding: 1.75rem; }
   .quiz-option-btn { padding: 1rem; font-size: 0.9rem; }
   
-  .estimator-grid { padding: 2rem; }
-  .cost-display { font-size: 2.2rem; }
   
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .footer { padding: 3rem 0 1.5rem 0; }
@@ -1559,8 +1430,8 @@ img {
   .doctor-content { padding: 1.25rem; }
   
   .quiz-card { padding: 1.25rem; }
-  .estimator-grid { padding: 1.5rem; }
   .contact-grid > div { padding: 1.75rem !important; }
+  .clinic-actions { margin-left: 0; }
   
   .ba-container { height: 220px; }
   

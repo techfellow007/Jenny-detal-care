@@ -9,7 +9,6 @@ import BeforeAfterSlider from './components/BeforeAfterSlider';
 import Doctors from './components/Doctors';
 import Testimonials from './components/Testimonials';
 import SmileQuiz from './components/SmileQuiz';
-import InsuranceEstimator from './components/InsuranceEstimator';
 import AppointmentTracker from './components/AppointmentTracker';
 import BookingModal from './components/BookingModal';
 import FAQ from './components/FAQ';
@@ -64,27 +63,18 @@ export default function App() {
     setIsBookingOpen(true);
   };
 
-  const handleStartQuiz = () => {
-    const quizElem = document.getElementById('quiz');
-    if (quizElem) {
-      quizElem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="app-container">
       {/* Header & Top Bar */}
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
-        onOpenBooking={handleOpenBooking}
         onOpenTracker={() => setIsTrackerOpen(true)}
       />
 
       {/* Hero Section */}
       <Hero
         onOpenBooking={handleOpenBooking}
-        onStartQuiz={handleStartQuiz}
       />
 
       {/* Emergency Hotline Alert Bar */}
@@ -128,11 +118,6 @@ export default function App() {
       {/* Dental Health & Smile Quiz */}
       <div className="reveal">
         <SmileQuiz onOpenBooking={handleOpenBooking} />
-      </div>
-
-      {/* Insurance Cost Estimator */}
-      <div className="reveal">
-        <InsuranceEstimator />
       </div>
 
       {/* FAQ Accordion */}
