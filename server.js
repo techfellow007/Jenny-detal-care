@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import Database from 'better-sqlite3';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { Resend } from 'resend';
@@ -18,39 +18,30 @@ const __dirname = path.dirname(__filename);
 app.use(cors());
 app.use(express.json());
 
-const db = new Database(path.join(__dirname, 'data', 'clinic.db'));
+const dataDir = path.join(__dirname, 'data');
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
 
-db.prepare(`
-  CREATE TABLE IF NOT EXISTS bookings (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    bookingRef TEXT UNIQUE,
-    serviceId TEXT,
-    serviceTitle TEXT,
-    doctorId TEXT,
-    doctorName TEXT,
-    date TEXT,
-    timeSlot TEXT,
-    patientName TEXT,
-    email TEXT,
-    phone TEXT,
-    insurance TEXT,
-    notes TEXT,
-    createdAt TEXT
-  )
-`).run();
+const bookingsFile = path.join(dataDir, 'bookings.json');
+const enquiriesFile = path.join(dataDir, 'enquiries.json');
 
-db.prepare(`
-  CREATE TABLE IF NOT EXISTS enquiries (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    patientName TEXT,
-    email TEXT,
-    phone TEXT,
-    subject TEXT,
-    message TEXT,
-    doctorName TEXT,
-    sentAt TEXT
-  )
-`).run();
+function readData(file) {
+  try {
+    if (!fs.existsSync(file)) return [];
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (err) {
+    return [];
+  }
+}
+
+function writeData(file, data) {
+  try {
+    fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf8');
+  } catch (err) {
+    console.error('Error writing data:', err);
+  }
+}
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, message: 'Jenny Dental Care API is running' });
@@ -78,30 +69,26 @@ app.post('/api/bookings', async (req, res) => {
       return res.status(400).json({ error: 'Missing required booking fields' });
     }
 
-    const stmt = db.prepare(`
-      INSERT INTO bookings (
-        bookingRef, serviceId, serviceTitle, doctorId, doctorName,
-        date, timeSlot, patientName, email, phone, insurance, notes, createdAt
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    const result = stmt.run(
+    const bookings = readData(bookingsFile);
+    const saved = {
+      id: Date.now(),
       bookingRef,
-      serviceId || null,
-      serviceTitle || null,
-      doctorId || null,
-      doctorName || null,
-      date || null,
-      timeSlot || null,
+      serviceId: serviceId || null,
+      serviceTitle: serviceTitle || null,
+      doctorId: doctorId || null,
+      doctorName: doctorName || null,
+      date: date || null,
+      timeSlot: timeSlot || null,
       patientName,
       email,
       phone,
-      insurance || 'Cash',
-      notes || '',
-      createdAt || new Date().toISOString()
-    );
+      insurance: insurance || 'Cash',
+      notes: notes || '',
+      createdAt: createdAt || new Date().toISOString()
+    };
 
-    const saved = db.prepare('SELECT * FROM bookings WHERE id = ?').get(result.lastInsertRowid);
+    bookings.unshift(saved);
+    writeData(bookingsFile, bookings);
 
     if (resend && clinicEmail && clinicEmail !== 'hello@yourclinic.com') {
       await resend.emails.send({
@@ -132,7 +119,8 @@ app.post('/api/bookings', async (req, res) => {
 });
 
 app.get('/api/bookings/:ref', (req, res) => {
-  const booking = db.prepare('SELECT * FROM bookings WHERE bookingRef = ?').get(req.params.ref);
+  const bookings = readData(bookingsFile);
+  const booking = bookings.find(b => b.bookingRef === req.params.ref);
   if (!booking) {
     return res.status(404).json({ error: 'Booking not found' });
   }
@@ -141,7 +129,7 @@ app.get('/api/bookings/:ref', (req, res) => {
 });
 
 app.get('/api/bookings', (req, res) => {
-  const bookings = db.prepare('SELECT * FROM bookings ORDER BY id DESC').all();
+  const bookings = readData(bookingsFile);
   res.json({ ok: true, bookings });
 });
 
@@ -153,22 +141,20 @@ app.post('/api/enquiries', async (req, res) => {
       return res.status(400).json({ error: 'Missing required enquiry fields' });
     }
 
-    const stmt = db.prepare(`
-      INSERT INTO enquiries (patientName, email, phone, subject, message, doctorName, sentAt)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    const result = stmt.run(
+    const enquiries = readData(enquiriesFile);
+    const saved = {
+      id: Date.now(),
       patientName,
       email,
       phone,
-      subject || 'General enquiry',
+      subject: subject || 'General enquiry',
       message,
-      doctorName || 'Dr. Preeti Kaushal, BDS',
-      sentAt || new Date().toISOString()
-    );
+      doctorName: doctorName || 'Dr. Preeti Kaushal, BDS',
+      sentAt: sentAt || new Date().toISOString()
+    };
 
-    const saved = db.prepare('SELECT * FROM enquiries WHERE id = ?').get(result.lastInsertRowid);
+    enquiries.unshift(saved);
+    writeData(enquiriesFile, enquiries);
 
     if (resend && clinicEmail && clinicEmail !== 'hello@yourclinic.com') {
       await resend.emails.send({
@@ -194,7 +180,7 @@ app.post('/api/enquiries', async (req, res) => {
 });
 
 app.get('/api/enquiries', (req, res) => {
-  const enquiries = db.prepare('SELECT * FROM enquiries ORDER BY id DESC').all();
+  const enquiries = readData(enquiriesFile);
   res.json({ ok: true, enquiries });
 });
 

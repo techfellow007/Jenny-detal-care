@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { getClinicStatus } from '../utils/timeUtils';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Sparkles } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
+import { getApiUrl } from '../config/api';
 
 export default function ContactSection() {
   const clinicStatus = getClinicStatus();
@@ -26,7 +27,7 @@ export default function ContactSection() {
     localStorage.setItem('jenny_dental_messages', JSON.stringify([messageRecord, ...existingMessages]));
 
     try {
-      const response = await fetch('http://localhost:5000/api/enquiries', {
+      const response = await fetch(getApiUrl('/api/enquiries'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

@@ -6,7 +6,10 @@ import Features from './components/Features';
 import Services from './components/Services';
 import ServiceModal from './components/ServiceModal';
 import BeforeAfterSlider from './components/BeforeAfterSlider';
+import Doctors from './components/Doctors';
+import Testimonials from './components/Testimonials';
 import SmileQuiz from './components/SmileQuiz';
+import InsuranceEstimator from './components/InsuranceEstimator';
 import AppointmentTracker from './components/AppointmentTracker';
 import BookingModal from './components/BookingModal';
 import FAQ from './components/FAQ';
@@ -28,6 +31,28 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('jenny_dental_theme', theme);
   }, [theme]);
+
+  // Scroll-reveal observer: adds 'visible' class to elements with 'reveal' class
+  useEffect(() => {
+    const revealElements = document.querySelectorAll('.reveal');
+    if (!revealElements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
@@ -66,13 +91,17 @@ export default function App() {
       <EmergencyBanner onOpenBooking={handleOpenBooking} />
 
       {/* Clinic Features */}
-      <Features />
+      <div className="reveal">
+        <Features />
+      </div>
 
       {/* Services Catalog */}
-      <Services
-        onSelectService={(srv) => setSelectedServiceModal(srv)}
-        onOpenBooking={handleOpenBooking}
-      />
+      <div className="reveal">
+        <Services
+          onSelectService={(srv) => setSelectedServiceModal(srv)}
+          onOpenBooking={handleOpenBooking}
+        />
+      </div>
 
       {/* Service Details Modal */}
       <ServiceModal
@@ -81,17 +110,40 @@ export default function App() {
         onOpenBooking={handleOpenBooking}
       />
 
+      {/* Meet Our Doctors */}
+      <div className="reveal">
+        <Doctors onOpenBooking={handleOpenBooking} />
+      </div>
+
       {/* Smile Transformation Before & After Slider */}
-      <BeforeAfterSlider />
+      <div className="reveal">
+        <BeforeAfterSlider />
+      </div>
+
+      {/* Patient Testimonials */}
+      <div className="reveal">
+        <Testimonials />
+      </div>
 
       {/* Dental Health & Smile Quiz */}
-      <SmileQuiz onOpenBooking={handleOpenBooking} />
+      <div className="reveal">
+        <SmileQuiz onOpenBooking={handleOpenBooking} />
+      </div>
+
+      {/* Insurance Cost Estimator */}
+      <div className="reveal">
+        <InsuranceEstimator />
+      </div>
 
       {/* FAQ Accordion */}
-      <FAQ />
+      <div className="reveal">
+        <FAQ />
+      </div>
 
       {/* Hours, Real-time Open Status, Directions & Contact */}
-      <ContactSection />
+      <div className="reveal">
+        <ContactSection />
+      </div>
 
       {/* Footer */}
       <Footer onOpenBooking={handleOpenBooking} />

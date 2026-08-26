@@ -1,8 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Sparkles, Phone, Clock, MapPin, Sun, Moon, Menu, X, Calendar } from 'lucide-react';
 
 export default function Navbar({ theme, toggleTheme, onOpenBooking, onOpenTracker }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
+
+  const closeMenu = () => setMobileMenuOpen(false);
+
+  const handleNavClick = (e) => {
+    closeMenu();
+  };
 
   return (
     <>
@@ -63,34 +79,71 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking, onOpenTracke
               <Calendar size={16} />
               Book Appointment
             </button>
+            {/* Mobile theme toggle */}
+            <button
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+              aria-label="Toggle Theme"
+              style={{ display: 'none' }}
+              id="mobile-theme-toggle"
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <button
               className="mobile-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              <Menu size={26} />
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderBottom: '1px solid var(--border)',
-            padding: '1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem'
-          }}>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)}>Services</a>
-            <a href="#transformations" onClick={() => setMobileMenuOpen(false)}>Before & After</a>
-            <a href="#quiz" onClick={() => setMobileMenuOpen(false)}>Smile Quiz</a>
-            <a href="#estimator" onClick={() => setMobileMenuOpen(false)}>Cost Calculator</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Hours & Location</a>
-          </div>
-        )}
       </header>
+
+      {/* Full-Screen Mobile Menu Overlay */}
+      <div className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}>
+        <button className="mobile-menu-close" onClick={closeMenu} aria-label="Close Menu">
+          <X size={24} />
+        </button>
+
+        {/* Logo in mobile menu */}
+        <a href="#" className="logo" style={{ marginBottom: '2.5rem' }} onClick={closeMenu}>
+          <div className="logo-icon">
+            <Sparkles size={24} />
+          </div>
+          <span>Jenny<span className="logo-highlight">Dental</span>Care</span>
+        </a>
+
+        <div className="mobile-menu-links">
+          <a href="#services" onClick={handleNavClick}>Services</a>
+          <a href="#transformations" onClick={handleNavClick}>Before & After</a>
+          <a href="#quiz" onClick={handleNavClick}>Smile Quiz</a>
+          <a href="#estimator" onClick={handleNavClick}>Cost Calculator</a>
+          <a href="#contact" onClick={handleNavClick}>Hours & Location</a>
+        </div>
+
+        <div className="mobile-menu-actions">
+          <button className="btn btn-secondary btn-sm" onClick={() => { onOpenTracker(); closeMenu(); }}>
+            My Appointments
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={() => { onOpenBooking(); closeMenu(); }}>
+            <Calendar size={16} />
+            Book Appointment
+          </button>
+        </div>
+
+        {/* Theme toggle in mobile menu */}
+        <button
+          className="theme-toggle-btn"
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
+          aria-label="Toggle Theme"
+          style={{ marginTop: '1.5rem' }}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+      </div>
     </>
   );
 }
