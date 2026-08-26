@@ -4,6 +4,7 @@ import { X, Calendar, Clock, User, CheckCircle2, ArrowRight, ArrowLeft, Phone, M
 import { SERVICES_DATA } from '../data/servicesData';
 import { DOCTORS_DATA } from '../data/doctorsData';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
+import { getApiUrl } from '../config/api';
 
 export default function BookingModal({ isOpen, onClose, preselectedServiceId, preselectedDoctorId }) {
   const [step, setStep] = useState(1);
@@ -77,7 +78,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
       localStorage.setItem('jenny_dental_appointments', JSON.stringify([bookingData, ...existing]));
 
       try {
-        const response = await fetch('http://localhost:5000/api/bookings', {
+        const response = await fetch(getApiUrl('/api/bookings'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'

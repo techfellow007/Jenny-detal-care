@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-
-const API_BASE = 'http://localhost:5000';
+import { getApiUrl } from '../config/api';
 
 export default function AdminDashboard() {
   const [bookings, setBookings] = useState([]);
@@ -13,8 +12,8 @@ export default function AdminDashboard() {
       try {
         setLoading(true);
         const [bookingRes, enquiryRes] = await Promise.all([
-          fetch(`${API_BASE}/api/bookings`),
-          fetch(`${API_BASE}/api/enquiries`)
+          fetch(getApiUrl('/api/bookings')),
+          fetch(getApiUrl('/api/enquiries'))
         ]);
 
         if (!bookingRes.ok || !enquiryRes.ok) {

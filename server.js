@@ -180,7 +180,7 @@ app.post('/api/enquiries', async (req, res) => {
 });
 
 app.get('/api/enquiries', (req, res) => {
-  const enquiries = db.prepare('SELECT * FROM enquiries ORDER BY id DESC').all();
+  const enquiries = readData(enquiriesFile);
   res.json({ ok: true, enquiries });
 });
 
