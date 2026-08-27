@@ -5,7 +5,6 @@ import EmergencyBanner from './components/EmergencyBanner';
 import Features from './components/Features';
 import Services from './components/Services';
 import ServiceModal from './components/ServiceModal';
-import BeforeAfterSlider from './components/BeforeAfterSlider';
 import Doctors from './components/Doctors';
 import Testimonials from './components/Testimonials';
 import SmileQuiz from './components/SmileQuiz';
@@ -103,11 +102,6 @@ export default function App() {
       {/* Meet Our Doctors */}
       <div className="reveal">
         <Doctors onOpenBooking={handleOpenBooking} />
-      </div>
-
-      {/* Smile Transformation Before & After Slider */}
-      <div className="reveal">
-        <BeforeAfterSlider />
       </div>
 
       {/* Patient Testimonials */}

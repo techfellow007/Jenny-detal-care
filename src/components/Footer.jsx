@@ -32,7 +32,6 @@ export default function Footer({ onOpenBooking }) {
             <h4>Quick Navigation</h4>
             <ul className="footer-links">
               <li><a href="#services">Services & Pricing</a></li>
-              <li><a href="#transformations">Smile Transformations</a></li>
               <li><a href="#doctors">Our Specialists</a></li>
               <li><a href="#contact">Hours & Directions</a></li>
             </ul>

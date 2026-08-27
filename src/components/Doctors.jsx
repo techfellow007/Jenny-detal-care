@@ -1,6 +1,6 @@
 import React from 'react';
 import { DOCTORS_DATA } from '../data/doctorsData';
-import { Star, Award, Calendar, CheckCircle2, UserCheck } from 'lucide-react';
+import { Star, Award, Calendar, UserCheck, UserRound } from 'lucide-react';
 
 export default function Doctors({ onOpenBooking }) {
   return (
@@ -21,7 +21,9 @@ export default function Doctors({ onOpenBooking }) {
           {DOCTORS_DATA.map(doc => (
             <div key={doc.id} className="doctor-card">
               <div className="doctor-img-box">
-                <img src={doc.image} alt={doc.name} />
+                <div className="doctor-photo-placeholder" aria-hidden="true">
+                  <UserRound size={72} strokeWidth={1.25} />
+                </div>
                 <div
                   style={{
                     position: 'absolute',

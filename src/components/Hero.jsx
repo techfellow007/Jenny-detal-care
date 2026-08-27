@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Sparkles, ShieldCheck, Star, Award, CheckCircle2 } from 'lucide-react';
+import { Calendar, Sparkles, Star, CheckCircle2 } from 'lucide-react';
 
 export default function Hero({ onOpenBooking }) {
   return (
@@ -56,31 +56,6 @@ export default function Hero({ onOpenBooking }) {
           </div>
         </div>
 
-        <div className="hero-media hero-animate-media">
-          <div className="hero-image-wrapper">
-            <img src="/hero_dental_clinic.png" alt="Jenny Dental Care Clinic & Specialist" />
-          </div>
-
-          <div className="hero-floating-card card-1">
-            <div className="floating-icon">
-              <Award size={24} />
-            </div>
-            <div className="floating-text">
-              <h5>Top Rated Clinic</h5>
-              <p>Voted #1 Dental Practice 2025</p>
-            </div>
-          </div>
-
-          <div className="hero-floating-card card-2">
-            <div className="floating-icon" style={{ backgroundColor: 'var(--accent-gold-light)', color: 'var(--accent-gold)' }}>
-              <ShieldCheck size={24} />
-            </div>
-            <div className="floating-text">
-              <h5>100% Painless Tech</h5>
-              <p>Laser & Gentle Anesthesia</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

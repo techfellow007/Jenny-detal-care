@@ -51,7 +51,6 @@ export default function Navbar({ theme, toggleTheme, onOpenTracker }) {
           {/* Desktop Links */}
           <ul className="nav-links">
             <li><a href="#services" className="nav-link">Services</a></li>
-            <li><a href="#transformations" className="nav-link">Before & After</a></li>
             <li><a href="#quiz" className="nav-link">Smile Quiz</a></li>
             <li><a href="#contact" className="nav-link">Hours & Location</a></li>
           </ul>
