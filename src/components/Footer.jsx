@@ -1,7 +1,6 @@
 import React from 'react';
-import { Sparkles, Phone, Mail, MapPin, Heart, Calendar } from 'lucide-react';
-
-const GOOGLE_MAPS_URL = 'https://www.google.com/maps?rlz=1C1GCEA_enIN1169IN1169&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXkannkA_WI5MQYwUvM8tELa&daddr=7/8,+Parsi+Mohalla+Main+Rd,+Ushaganj,+Chhawni,+Indore,+Madhya+Pradesh+452001';
+import { Sparkles, Phone, Mail, MapPin, Calendar, Navigation, MessageCircle, Star } from 'lucide-react';
+import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function Footer({ onOpenBooking }) {
   return (
@@ -18,22 +17,30 @@ export default function Footer({ onOpenBooking }) {
             </a>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.925rem', lineHeight: '1.6', marginBottom: '1.5rem', maxWidth: '340px' }}>
-              Jenny Dental Care — Professional, affordable, and patient-focused dental services with modern equipment and a gentle approach.
+              {CLINIC_INFO.name} — Professional, affordable, and patient-focused dental services in Indore with modern equipment and a gentle approach.
             </p>
 
-            <button className="btn btn-primary btn-sm" onClick={() => onOpenBooking()}>
-              <Calendar size={16} />
-              Book Appointment Online
-            </button>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <button className="btn btn-primary btn-sm" onClick={() => onOpenBooking()}>
+                <Calendar size={16} />
+                Book Appointment
+              </button>
+              <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm">
+                <Navigation size={15} />
+                Directions
+              </a>
+            </div>
           </div>
 
           {/* Col 2: Quick Links */}
           <div>
             <h4>Quick Navigation</h4>
             <ul className="footer-links">
-              <li><a href="#services">Services & Pricing</a></li>
-              <li><a href="#doctors">Our Specialists</a></li>
-              <li><a href="#contact">Hours & Directions</a></li>
+              <li><a href="#services">Services &amp; Treatments</a></li>
+              <li><a href="#doctors">Our Specialist</a></li>
+              <li><a href="#quiz">1-Minute Smile Quiz</a></li>
+              <li><a href="#faq">Patient FAQ</a></li>
+              <li><a href="#contact">Hours &amp; Map</a></li>
             </ul>
           </div>
 
@@ -41,7 +48,7 @@ export default function Footer({ onOpenBooking }) {
           <div>
             <h4>Popular Services</h4>
             <ul className="footer-links">
-              <li><a href="#services">Teeth Cleaning & Scaling</a></li>
+              <li><a href="#services">Teeth Cleaning &amp; Scaling</a></li>
               <li><a href="#services">Laser Whitening</a></li>
               <li><a href="#services">Porcelain Veneers</a></li>
               <li><a href="#services">3D Guided Dental Implants</a></li>
@@ -50,26 +57,38 @@ export default function Footer({ onOpenBooking }) {
             </ul>
           </div>
 
-          {/* Col 4: Contact & Newsletter */}
+          {/* Col 4: Contact & Location */}
           <div>
-            <h4>Contact & Triage</h4>
+            <h4>Contact &amp; Location</h4>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '1rem' }}>
-              Emergency line available 24 hours a day, 7 days a week.
+              Emergency dental support &amp; same-day triage available.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Phone size={16} color="var(--primary)" />
-                <a href="tel:+917415174819" style={{ color: 'var(--text-muted)' }}>+91 74151 74819</a>
+                <a href={CLINIC_INFO.phoneHref} style={{ color: 'var(--text-muted)' }}>{CLINIC_INFO.phoneDisplay}</a>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <MessageCircle size={16} color="var(--primary)" />
+                <a href={CLINIC_INFO.whatsappUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)' }}>
+                  Chat on WhatsApp
+                </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Mail size={16} color="var(--primary)" />
-                <a href="mailto:techfellow007@gmail.com" style={{ color: 'var(--text-muted)' }}>techfellow007@gmail.com</a>
+                <a href={CLINIC_INFO.emailHref} style={{ color: 'var(--text-muted)' }}>{CLINIC_INFO.email}</a>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
+                <MapPin size={16} color="var(--primary)" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)' }}>
+                  {CLINIC_INFO.addressShort}
+                </a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <MapPin size={16} color="var(--primary)" />
-                <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)' }}>
-                  Parsi Mohalla, Chhawni, A.B. Road, Indore
+                <Star size={16} color="#F59E0B" />
+                <a href={CLINIC_INFO.googleReviewsUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)' }}>
+                  Google Reviews (5.0 ★)
                 </a>
               </div>
             </div>
@@ -77,7 +96,7 @@ export default function Footer({ onOpenBooking }) {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Jenny Dental Care. All rights reserved. Designed with clinical excellence & gentle patient care.</p>
+          <p>© {new Date().getFullYear()} {CLINIC_INFO.name}. All rights reserved. Designed with clinical excellence &amp; gentle patient care.</p>
         </div>
       </div>
     </footer>

@@ -1,34 +1,35 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function FAQ() {
   const [openIdx, setOpenIdx] = useState(0);
 
   const faqs = [
     {
-      q: "What should I expect during my first visit to Jenny Dental Care?",
-      a: "Your first visit includes a comprehensive oral examination, low-radiation digital 3D X-rays, periodontal gum screening, and a gentle ultrasonic cleaning. Dr. Jenny or your specialist will discuss all findings transparently and tailor a care plan to your goals."
+      q: `What should I expect during my first visit to ${CLINIC_INFO.name}?`,
+      a: `Your first visit includes a comprehensive oral examination, low-radiation digital diagnostics, gum health screening, and a gentle assessment. ${CLINIC_INFO.leadDoctor} will explain all findings transparently and tailor a comfortable care plan to your goals.`
     },
     {
-      q: "Do you accept major dental insurance plans?",
-      a: "Yes! We are in-network with most major PPO providers including Delta Dental, Cigna, MetLife, Aetna, Humana, and Guardian. We directly file claims on your behalf to maximize your benefits. For uninsured patients, we offer our In-House Dental Savings Plan with 20% discounts."
+      q: 'What payment options and treatment plans do you accept?',
+      a: 'We keep dental care simple and accessible. We accept Cash, UPI / Google Pay, Debit & Credit Cards, and offer 0% Interest EMI plans on major treatments like dental implants and clear aligners—with clear cost estimates shared upfront.'
     },
     {
-      q: "Are root canals and implant procedures painless?",
-      a: "Absolutely. We utilize advanced localized anesthesia techniques, computer-assisted delivery systems, and optional nitrous oxide sedation. The majority of our patients report feeling zero discomfort during their procedures."
+      q: 'Are root canals and implant procedures painless?',
+      a: 'Yes. We use gentle localized anesthesia techniques, modern rotary endodontic tools, and anxiety-free patient care protocols so the vast majority of patients feel little to no discomfort during procedures.'
     },
     {
-      q: "How does the same-day emergency dental service work?",
-      a: "We reserve priority emergency slots every single day. If you have severe pain, a broken tooth, or dental trauma, call our emergency line at (555) 345-6789. You will be seen by a doctor on the same day for immediate pain relief."
+      q: 'How does the same-day emergency dental service work?',
+      a: `We reserve priority emergency slots every day. If you have severe tooth pain, swelling, or a broken tooth, call our clinic helpline at ${CLINIC_INFO.phoneDisplay} or message us on WhatsApp for priority same-day attention.`
     },
     {
-      q: "How long do teeth whitening and porcelain veneer results last?",
-      a: "Our Philips Zoom laser whitening results last 12-24 months depending on dietary habits (coffee, tea, wine). Custom porcelain veneers are stain-resistant and typically last 15-20+ years with proper oral hygiene and regular checkups."
+      q: 'How long do teeth whitening and porcelain veneer results last?',
+      a: 'Professional laser whitening results typically last 12–24 months depending on dietary habits (tea, coffee, etc.). Custom porcelain veneers are stain-resistant and typically last 15+ years with good oral hygiene and regular check-ups.'
     }
   ];
 
   return (
-    <section className="section-padding" style={{ backgroundColor: 'var(--bg-alt)' }}>
+    <section id="faq" className="section-padding" style={{ backgroundColor: 'var(--bg-alt)' }}>
       <div className="container">
         <div className="section-header">
           <div className="section-tag">
@@ -37,7 +38,7 @@ export default function FAQ() {
           </div>
           <h2 className="section-title">Frequently Asked Questions</h2>
           <p className="section-subtitle">
-            Find quick answers to common questions about dental visits, insurance, pain relief, and cosmetic treatments.
+            Find quick answers to common questions about dental visits, payment options, pain relief, and cosmetic treatments.
           </p>
         </div>
 
@@ -61,6 +62,7 @@ export default function FAQ() {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
+                  gap: '1rem',
                   textAlign: 'left',
                   fontWeight: '700',
                   fontSize: '1.05rem',
@@ -68,11 +70,11 @@ export default function FAQ() {
                 }}
               >
                 <span>{item.q}</span>
-                {openIdx === idx ? <ChevronUp size={20} color="var(--primary)" /> : <ChevronDown size={20} color="var(--text-muted)" />}
+                {openIdx === idx ? <ChevronUp size={20} color="var(--primary)" style={{ flexShrink: 0 }} /> : <ChevronDown size={20} color="var(--text-muted)" style={{ flexShrink: 0 }} />}
               </button>
 
               {openIdx === idx && (
-                <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.6', borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
+                <div style={{ padding: '1rem 1.5rem 1.5rem 1.5rem', color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: '1.6', borderTop: '1px solid var(--border)' }}>
                   {item.a}
                 </div>
               )}
