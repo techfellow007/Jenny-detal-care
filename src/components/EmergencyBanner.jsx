@@ -1,5 +1,6 @@
 import React from 'react';
-import { Zap, Phone, AlertCircle, Calendar } from 'lucide-react';
+import { Zap, Phone, Calendar } from 'lucide-react';
+import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function EmergencyBanner({ onOpenBooking }) {
   return (
@@ -16,14 +17,14 @@ export default function EmergencyBanner({ onOpenBooking }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <a
-            href="tel:+917415174819"
+            href={CLINIC_INFO.phoneHref}
             className="btn btn-sm"
             style={{ backgroundColor: '#ffffff', color: '#be123c', fontWeight: '700' }}
           >
             <Phone size={16} />
-            Call Now: +91 74151 74819
+            Call Now: {CLINIC_INFO.phoneDisplay}
           </a>
           <button
             className="btn btn-sm"

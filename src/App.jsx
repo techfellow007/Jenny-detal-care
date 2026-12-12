@@ -13,6 +13,7 @@ import BookingModal from './components/BookingModal';
 import FAQ from './components/FAQ';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import FloatingActions from './components/FloatingActions';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
@@ -126,6 +127,9 @@ export default function App() {
 
       {/* Footer */}
       <Footer onOpenBooking={handleOpenBooking} />
+
+      {/* Quick Clinic Action Buttons */}
+      <FloatingActions />
 
       {/* Appointment Tracker / Patient Portal Modal */}
       <AppointmentTracker

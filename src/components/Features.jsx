@@ -1,27 +1,27 @@
 import React from 'react';
-import { Cpu, HeartHandshake, CreditCard, Sparkles, UserCheck, ShieldCheck } from 'lucide-react';
+import { Cpu, HeartHandshake, CreditCard, UserCheck, ShieldCheck } from 'lucide-react';
 
 export default function Features() {
   const featuresList = [
     {
       icon: Cpu,
-      title: "Advanced 3D CBCT Imaging",
-      description: "Ultra-precise 3D digital scans for implants and aligners with 90% lower radiation than traditional X-rays."
+      title: 'Advanced 3D CBCT Imaging',
+      description: 'Ultra-precise 3D digital scans for implants and aligners with 90% lower radiation than traditional X-rays.'
     },
     {
       icon: HeartHandshake,
-      title: "Anxiety-Free Gentle Care",
-      description: "Warm blankets, soothing music, nitrous oxide options, and gentle techniques tailored for nervous patients."
+      title: 'Anxiety-Free Gentle Care',
+      description: 'Calm clinic atmosphere, soothing guidance, and gentle techniques tailored for nervous and pediatric patients.'
     },
     {
       icon: CreditCard,
-      title: "Clear Treatment Planning",
-      description: "Honest guidance, transparent consultations, and personalized treatment plans designed around your smile goals."
+      title: 'Clear Treatment Planning',
+      description: 'Honest guidance, transparent consultations, and flexible UPI, card, or 0% EMI options designed around your goals.'
     },
     {
       icon: UserCheck,
-      title: "Board-Certified Specialists",
-      description: "Our experienced team brings over 45 combined years of expertise in implantology, orthodontics, and cosmetic dentistry."
+      title: 'Experienced Clinical Care',
+      description: '15+ years of trusted dental experience in general dentistry, smile makeovers, root canals, and restorative care.'
     }
   ];
 

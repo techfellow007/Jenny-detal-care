@@ -21,7 +21,7 @@ export default function ServiceModal({ service, onClose, onOpenBooking }) {
           {service.fullDesc}
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', padding: '1.25rem', backgroundColor: 'var(--bg-alt)', borderRadius: 'var(--radius-md)', marginBottom: '1.75rem' }}>
+        <div className="modal-grid-2" style={{ padding: '1.25rem', backgroundColor: 'var(--bg-alt)', borderRadius: 'var(--radius-md)', marginBottom: '1.75rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
             <Clock size={20} color="var(--primary)" />
             <div>
@@ -39,7 +39,7 @@ export default function ServiceModal({ service, onClose, onOpenBooking }) {
         </div>
 
         <h4 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>Key Treatment Highlights</h4>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '2rem' }}>
+        <div className="modal-grid-2" style={{ gap: '0.75rem', marginBottom: '2rem' }}>
           {service.highlights.map((highlight, idx) => (
             <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
               <CheckCircle2 size={16} color="var(--primary)" />

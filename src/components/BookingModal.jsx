@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { X, Calendar, Clock, User, CheckCircle2, ArrowRight, ArrowLeft, Phone, Mail, ShieldCheck, Sparkles, Printer } from 'lucide-react';
+import { X, Clock, CheckCircle2, ArrowRight, ArrowLeft, Printer, UserRound, Navigation } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
 import { DOCTORS_DATA } from '../data/doctorsData';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
 import { getApiUrl } from '../config/api';
+import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function BookingModal({ isOpen, onClose, preselectedServiceId, preselectedDoctorId }) {
   const [step, setStep] = useState(1);
@@ -183,7 +184,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
               Choose the service or treatment you would like to schedule.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxHeight: '380px', overflowY: 'auto', paddingRight: '0.5rem' }}>
+            <div className="modal-grid-2" style={{ maxHeight: '380px', overflowY: 'auto', paddingRight: '0.5rem' }}>
               {SERVICES_DATA.map(srv => (
                 <div
                   key={srv.id}
@@ -227,7 +228,21 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
                 cursor: 'pointer'
               }}
             >
-              <img src={DOCTORS_DATA[0].image} alt={DOCTORS_DATA[0].name} style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover' }} />
+              <div
+                style={{
+                  width: '60px',
+                  height: '60px',
+                  borderRadius: '50%',
+                  backgroundColor: 'var(--primary-light)',
+                  color: 'var(--primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}
+              >
+                <UserRound size={30} />
+              </div>
               <div style={{ flexGrow: 1 }}>
                 <h4 style={{ fontSize: '1.1rem' }}>{DOCTORS_DATA[0].name}</h4>
                 <div style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600' }}>{DOCTORS_DATA[0].role}</div>
@@ -258,7 +273,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
 
             <div className="form-group">
               <label className="form-label">Available Time Slots</label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.75rem' }}>
+              <div className="time-slots-grid">
                 {availableTimeSlots.map((slot, idx) => (
                   <button
                     key={idx}
@@ -283,7 +298,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
               Enter your contact details to receive your appointment confirmation ticket & SMS alert.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+            <div className="modal-grid-2">
               <div className="form-group">
                 <label className="form-label">Full Name *</label>
                 <input
@@ -334,6 +349,17 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
                 <option value="EMI Plan">EMI Plan (0% Interest)</option>
               </select>
             </div>
+
+            <div className="form-group">
+              <label className="form-label">Symptoms or Notes (Optional)</label>
+              <textarea
+                rows={2}
+                placeholder="Any tooth sensitivity, pain, or preferred details..."
+                className="form-input"
+                value={patientInfo.notes}
+                onChange={(e) => setPatientInfo({ ...patientInfo, notes: e.target.value })}
+              />
+            </div>
           </div>
         )}
 
@@ -368,23 +394,32 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
                 <span style={{ fontFamily: 'monospace', fontWeight: '700', fontSize: '1.1rem' }}>{bookingResult.bookingRef}</span>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.9rem' }}>
+              <div className="modal-grid-2" style={{ gap: '0.75rem', fontSize: '0.9rem' }}>
                 <div>Patient: <strong>{bookingResult.patientName}</strong></div>
                 <div>Service: <strong>{bookingResult.serviceTitle}</strong></div>
                 <div>Doctor: <strong>{bookingResult.doctorName}</strong></div>
                 <div>Date: <strong>{bookingResult.date}</strong></div>
                 <div>Time: <strong style={{ color: 'var(--primary)' }}>{bookingResult.timeSlot}</strong></div>
-                <div>Location: <strong>Parsi Mohalla, Chhawni, Indore</strong></div>
+                <div>
+                  Location:{' '}
+                  <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', fontWeight: '700' }}>
+                    Chhawni, A.B. Road, Indore ↗
+                  </a>
+                </div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                <Navigation size={16} />
+                Get Directions
+              </a>
               <button className="btn btn-secondary" onClick={() => window.print()}>
                 <Printer size={16} />
                 Print Confirmation
               </button>
               <button className="btn btn-primary" onClick={handleResetModal}>
-                Done & Close
+                Done &amp; Close
               </button>
             </div>
           </div>

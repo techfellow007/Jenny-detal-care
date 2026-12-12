@@ -1,16 +1,38 @@
 import React, { useState } from 'react';
 import { getClinicStatus } from '../utils/timeUtils';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Globe, Navigation, Star } from 'lucide-react';
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Send,
+  CheckCircle2,
+  Navigation,
+  Star,
+  Copy,
+  Check,
+  MessageCircle,
+  ExternalLink
+} from 'lucide-react';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
 import { getApiUrl } from '../config/api';
-
-const GOOGLE_MAPS_URL = 'https://www.google.com/maps?rlz=1C1GCEA_enIN1169IN1169&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXkannkA_WI5MQYwUvM8tELa&daddr=7/8,+Parsi+Mohalla+Main+Rd,+Ushaganj,+Chhawni,+Indore,+Madhya+Pradesh+452001';
-const GOOGLE_REVIEWS_URL = 'https://www.google.com/search?q=jenny+dental+care+INDORE&rlz=1C1GCEA_enIN1169IN1169&oq=Jenny+dental&gs_lcrp=EgZjaHJvbWUqCAgBEEUYJxg7MgYIABBFGDkyCAgBEEUYJxg7MggIAhBFGCcYOzIHCAMQABiABDIKCAQQABgKGBYYHjIGCAUQRRg8MgYIBhBFGDwyBggHEEUYPdIBCDYyMzdqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x3962fd00799e1a79:0xda42b43cf3523006,1,,,';
+import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function ContactSection() {
   const clinicStatus = getClinicStatus();
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [copiedAddress, setCopiedAddress] = useState(false);
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(`${CLINIC_INFO.name}, ${CLINIC_INFO.addressFull}`);
+      setCopiedAddress(true);
+      setTimeout(() => setCopiedAddress(false), 2500);
+    } catch {
+      // Clipboard API fallback ignored cleanly
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +44,7 @@ export default function ContactSection() {
       phone: formData.phone,
       subject: formData.subject || 'General enquiry',
       message: formData.message,
-      doctorName: 'Dr. Preeti Kaushal, BDS',
+      doctorName: CLINIC_INFO.leadDoctor,
       sentAt: new Date().toISOString()
     };
 
@@ -82,16 +104,16 @@ export default function ContactSection() {
             <MapPin size={16} />
             <span>Visit Our Modern Clinic</span>
           </div>
-          <h2 className="section-title">Hours & Location</h2>
+          <h2 className="section-title">Hours &amp; Location</h2>
           <p className="section-subtitle">
-            Conveniently located on A.B. Road, Chhawni, Indore. Easy access and parking available.
+            Conveniently located on A.B. Road, Chhawni, Indore. Easy access and nearby parking available.
           </p>
         </div>
 
         <div className="contact-grid">
           {/* Clinic Details & Operating Hours */}
-          <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2.5rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+          <div className="contact-card">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem' }}>Practice Information</h3>
               <div className={`status-pill ${clinicStatus.isOpen ? 'open' : 'closed'}`}>
                 <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: clinicStatus.isOpen ? 'var(--primary)' : 'var(--accent-rose)' }} />
@@ -104,50 +126,65 @@ export default function ContactSection() {
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2rem' }}>
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
+                <div className="contact-icon-badge">
                   <MapPin size={20} />
                 </div>
-                <div>
-                  <strong style={{ display: 'block', fontSize: '0.95rem' }}>Address</strong>
-                  <a href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                    7/8, Parsi Mohalla, Chhawni, A.B. Road, Opp. Govindram Seksariya Girls Hostel, Indore (M.P.)
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <strong style={{ fontSize: '0.95rem' }}>Address</strong>
+                    <button
+                      type="button"
+                      onClick={handleCopyAddress}
+                      className="copy-address-btn"
+                      aria-label="Copy clinic address"
+                    >
+                      {copiedAddress ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedAddress ? 'Copied!' : 'Copy Address'}</span>
+                    </button>
+                  </div>
+                  <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer" className="contact-link-muted">
+                    {CLINIC_INFO.addressFull}
                   </a>
                 </div>
               </div>
 
-              <div className="clinic-actions" aria-label="Google business links">
-                <a className="btn btn-secondary btn-sm" href="/" aria-label="Open Jenny Dental Care website">
-                  <Globe size={16} />
-                  Website
-                </a>
-                <a className="btn btn-secondary btn-sm" href={GOOGLE_MAPS_URL} target="_blank" rel="noreferrer">
+              <div className="clinic-actions" aria-label="Google business and contact links">
+                <a className="btn btn-primary btn-sm" href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noreferrer">
                   <Navigation size={16} />
-                  Directions
+                  Get Directions
                 </a>
-                <a className="btn btn-secondary btn-sm" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noreferrer">
+                <a className="btn btn-secondary btn-sm" href={CLINIC_INFO.whatsappUrl} target="_blank" rel="noreferrer">
+                  <MessageCircle size={16} />
+                  WhatsApp
+                </a>
+                <a className="btn btn-secondary btn-sm" href={CLINIC_INFO.googleReviewsUrl} target="_blank" rel="noreferrer">
                   <Star size={16} />
                   Google Reviews
                 </a>
               </div>
 
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div className="contact-icon-badge">
                   <Phone size={20} />
                 </div>
                 <div>
-                  <strong style={{ display: 'block', fontSize: '0.95rem' }}>Phone</strong>
-                  <a href="tel:+917415174819" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>+91 74151 74819</a>
+                  <strong style={{ display: 'block', fontSize: '0.95rem' }}>Phone &amp; Emergency Triage</strong>
+                  <a href={CLINIC_INFO.phoneHref} className="contact-link-muted">
+                    {CLINIC_INFO.phoneDisplay}
+                  </a>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '1rem' }}>
-                <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+                <div className="contact-icon-badge">
                   <Mail size={20} />
                 </div>
                 <div>
                   <strong style={{ display: 'block', fontSize: '0.95rem' }}>Email Inquiries</strong>
-                  <a href="mailto:techfellow007@gmail.com" style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>techfellow007@gmail.com</a>
+                  <a href={CLINIC_INFO.emailHref} className="contact-link-muted">
+                    {CLINIC_INFO.email}
+                  </a>
                 </div>
               </div>
             </div>
@@ -161,25 +198,25 @@ export default function ContactSection() {
               <tbody>
                 <tr>
                   <td><strong>Monday - Friday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>8:00 AM - 7:00 PM</td>
+                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.weekdays}</td>
                 </tr>
                 <tr>
                   <td><strong>Saturday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>9:00 AM - 4:00 PM</td>
+                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.saturday}</td>
                 </tr>
                 <tr>
                   <td><strong>Sunday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>Emergency Hotline Only</td>
+                  <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>{CLINIC_INFO.hours.sunday}</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           {/* Contact Message Form */}
-          <div style={{ backgroundColor: 'var(--bg-surface)', padding: '2.5rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
+          <div className="contact-card">
             <h3 style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>Send Us a Message</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-              Have a question about treatment or pricing? Fill out the form below and we will get back to you quickly.
+              Have a question about treatment, timings, or pricing? Fill out the form below and we will get back to you quickly.
             </p>
 
             {submitted ? (
@@ -190,7 +227,7 @@ export default function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div className="form-row-2">
                   <div className="form-group">
                     <label className="form-label">Name</label>
                     <input
@@ -207,7 +244,7 @@ export default function ContactSection() {
                     <input
                       type="tel"
                       required
-                      placeholder="Your Phone"
+                      placeholder="+91 98765 43210"
                       className="form-input"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -215,16 +252,32 @@ export default function ContactSection() {
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Email</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="name@example.com"
-                    className="form-input"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  />
+                <div className="form-row-2">
+                  <div className="form-group">
+                    <label className="form-label">Email</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="name@example.com"
+                      className="form-input"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Inquiry Topic</label>
+                    <select
+                      className="form-select"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    >
+                      <option value="">General Enquiry</option>
+                      <option value="Appointment & Consultation">Appointment &amp; Consultation</option>
+                      <option value="Pricing & Treatment Plan">Pricing &amp; Treatment Plan</option>
+                      <option value="Emergency Dental Care">Emergency Dental Care</option>
+                      <option value="Cosmetic & Aligners">Cosmetic &amp; Clear Aligners</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="form-group">
@@ -245,6 +298,42 @@ export default function ContactSection() {
                 </button>
               </form>
             )}
+          </div>
+        </div>
+
+        {/* Embedded Interactive Google Map */}
+        <div className="map-card">
+          <div className="map-card-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div className="contact-icon-badge" style={{ width: '36px', height: '36px' }}>
+                <MapPin size={18} />
+              </div>
+              <div>
+                <h3 style={{ fontSize: '1.15rem', marginBottom: '0.1rem' }}>Find Us on Google Maps</h3>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  Opp. Govindram Seksariya Girls Hostel, Parsi Mohalla, Chhawni, Indore
+                </p>
+              </div>
+            </div>
+            <a
+              href={CLINIC_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary btn-sm"
+            >
+              <ExternalLink size={15} />
+              Open in Google Maps
+            </a>
+          </div>
+
+          <div className="map-embed-wrapper">
+            <iframe
+              title="Jenny Dental Care Indore Location on Google Maps"
+              src={CLINIC_INFO.googleMapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>
