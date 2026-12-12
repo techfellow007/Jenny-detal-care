@@ -4,14 +4,24 @@ import { X, Clock, CheckCircle2, ArrowRight, ArrowLeft, Printer, UserRound, Navi
 import { SERVICES_DATA } from '../data/servicesData';
 import { DOCTORS_DATA } from '../data/doctorsData';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
+import { setupEmailJS } from '../setupEmailJS';
 import { getApiUrl } from '../config/api';
 import { CLINIC_INFO } from '../config/clinicInfo';
+
+function getLocalDateString(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 export default function BookingModal({ isOpen, onClose, preselectedServiceId, preselectedDoctorId }) {
   const [step, setStep] = useState(1);
   const [selectedServiceId, setSelectedServiceId] = useState(preselectedServiceId || SERVICES_DATA[0].id);
   const [selectedDoctorId, setSelectedDoctorId] = useState(preselectedDoctorId || DOCTORS_DATA[0]?.id || 'dr-preeti-kaushal');
-  const [selectedDate, setSelectedDate] = useState(getTomorrowDateString());
+  const [selectedDate, setSelectedDate] = useState(() => getLocalDateString(0));
   const [selectedTimeSlot, setSelectedTimeSlot] = useState('09:30 AM');
   
   const [patientInfo, setPatientInfo] = useState({
@@ -31,12 +41,6 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
 
   if (!isOpen) return null;
 
-  function getTomorrowDateString() {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return d.toISOString().split('T')[0];
-  }
-
   const selectedService = SERVICES_DATA.find(s => s.id === selectedServiceId) || SERVICES_DATA[0];
   const selectedDoctor = DOCTORS_DATA.find(d => d.id === selectedDoctorId) || {
     id: 'dr-preeti-kaushal',
@@ -45,8 +49,8 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
   };
 
   const availableTimeSlots = [
-    '08:30 AM', '09:30 AM', '10:30 AM', '11:30 AM',
-    '02:00 PM', '03:00 PM', '04:30 PM', '05:30 PM'
+    '09:30 AM', '11:00 AM', '12:30 PM', '02:30 PM',
+    '04:30 PM', '06:30 PM', '08:00 PM', '09:00 PM'
   ];
 
   const handleNextStep = async () => {
@@ -95,25 +99,31 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
       }
 
       try {
-        if (canSendEmail() && window.emailjs) {
-          await window.emailjs.send(
-            EMAILJS_CONFIG.serviceId,
-            EMAILJS_CONFIG.bookingTemplateId,
-            {
-              to_email: EMAILJS_CONFIG.toEmail,
-              to_name: EMAILJS_CONFIG.toName,
-              patient_name: bookingData.patientName,
-              patient_email: bookingData.email,
-              patient_phone: bookingData.phone,
-              service_title: bookingData.serviceTitle,
-              doctor_name: bookingData.doctorName,
-              appointment_date: bookingData.date,
-              appointment_time: bookingData.timeSlot,
-              booking_ref: bookingData.bookingRef,
-              message: bookingData.notes || 'No extra notes provided.'
-            },
-            EMAILJS_CONFIG.publicKey
-          );
+        if (canSendEmail()) {
+          if (!window.emailjs) {
+            await setupEmailJS();
+          }
+          if (window.emailjs) {
+            await window.emailjs.send(
+              EMAILJS_CONFIG.serviceId,
+              EMAILJS_CONFIG.bookingTemplateId,
+              {
+                to_email: EMAILJS_CONFIG.toEmail,
+                to_name: EMAILJS_CONFIG.toName,
+                reply_to: bookingData.email,
+                patient_name: bookingData.patientName,
+                patient_email: bookingData.email,
+                patient_phone: bookingData.phone,
+                service_title: bookingData.serviceTitle,
+                doctor_name: bookingData.doctorName,
+                appointment_date: bookingData.date,
+                appointment_time: bookingData.timeSlot,
+                booking_ref: bookingData.bookingRef,
+                message: bookingData.notes || 'No extra notes provided.'
+              },
+              EMAILJS_CONFIG.publicKey
+            );
+          }
         }
       } catch (error) {
         console.warn('EmailJS booking notification failed, continuing in demo mode.', error);
@@ -246,7 +256,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
               <div style={{ flexGrow: 1 }}>
                 <h4 style={{ fontSize: '1.1rem' }}>{DOCTORS_DATA[0].name}</h4>
                 <div style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: '600' }}>{DOCTORS_DATA[0].role}</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{DOCTORS_DATA[0].experience} • Rating {DOCTORS_DATA[0].rating} ★</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{DOCTORS_DATA[0].experience} • Rating {DOCTORS_DATA[0].rating.toFixed(1)} ★</div>
               </div>
             </div>
           </div>
@@ -265,7 +275,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
               <input
                 type="date"
                 className="form-input"
-                min={getTomorrowDateString()}
+                min={getLocalDateString(0)}
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
               />
@@ -384,7 +394,7 @@ export default function BookingModal({ isOpen, onClose, preselectedServiceId, pr
 
             <h3 style={{ fontSize: '1.75rem', marginBottom: '0.25rem' }}>Appointment Confirmed!</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-              A confirmation text and email have been dispatched to <strong>{bookingResult.phone}</strong>.
+              Your booking pass for <strong>{bookingResult.phone}</strong> is ready, and an appointment notification has been sent to Jenny Dental Care.
             </p>
 
             {/* Ticket Card */}

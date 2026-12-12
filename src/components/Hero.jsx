@@ -116,9 +116,9 @@ export default function Hero({ onOpenBooking }) {
             <div className="hero-visit-item">
               <Clock size={18} color="var(--primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <strong style={{ display: 'block', fontSize: '0.88rem' }}>Clinic Hours</strong>
+                <strong style={{ display: 'block', fontSize: '0.88rem' }}>Clinic Hours (All 7 Days)</strong>
                 <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                  Mon–Fri: {CLINIC_INFO.hours.weekdays} | Sat: {CLINIC_INFO.hours.saturday}
+                  Mon–Sun: {CLINIC_INFO.hours.daily}
                 </span>
               </div>
             </div>
