@@ -42,7 +42,7 @@ export default function Doctors({ onOpenBooking }) {
                   }}
                 >
                   <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                  <span>{doc.rating} ({doc.reviewsCount} reviews)</span>
+                  <span>{doc.rating.toFixed(1)} • {doc.experience}</span>
                 </div>
               </div>
 

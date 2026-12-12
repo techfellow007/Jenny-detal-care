@@ -21,7 +21,7 @@ export default function Navbar({ theme, toggleTheme, onOpenTracker }) {
             </a>
             <div className="top-info-item">
               <Clock size={14} className="text-primary" />
-              <span>Mon-Fri: 8am-7pm | Sat: 9am-4pm</span>
+              <span>{CLINIC_INFO.hours.shortSummary}</span>
             </div>
           </div>
           <div className="top-bar-right">

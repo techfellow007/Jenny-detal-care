@@ -8,8 +8,15 @@ import { Resend } from 'resend';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
-const clinicEmail = process.env.CLINIC_EMAIL || 'hello@yourclinic.com';
+const resendApiKey = process.env.RESEND_API_KEY;
+const hasRealResendKey = Boolean(
+  resendApiKey &&
+  resendApiKey !== 'demo_key' &&
+  resendApiKey !== 'your_resend_api_key_here'
+);
+const resend = hasRealResendKey ? new Resend(resendApiKey) : null;
+const clinicEmail = process.env.CLINIC_EMAIL || 'kaushalypreetidental@gmail.com';
+const resendFromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 const clinicName = process.env.CLINIC_NAME || 'Jenny Dental Care';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -90,25 +97,30 @@ app.post('/api/bookings', async (req, res) => {
     bookings.unshift(saved);
     writeData(bookingsFile, bookings);
 
-    if (resend && clinicEmail && clinicEmail !== 'hello@yourclinic.com') {
-      await resend.emails.send({
-        from: `Jenny Dental Care <${clinicEmail}>`,
-        to: [clinicEmail],
-        subject: `New dental booking: ${bookingRef}`,
-        html: `
-          <h2>New appointment request</h2>
-          <p><strong>Patient:</strong> ${patientName}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Service:</strong> ${serviceTitle || 'General consultation'}</p>
-          <p><strong>Doctor:</strong> ${doctorName || 'Clinic doctor'}</p>
-          <p><strong>Date:</strong> ${date}</p>
-          <p><strong>Time:</strong> ${timeSlot}</p>
-          <p><strong>Insurance:</strong> ${insurance || 'Cash'}</p>
-          <p><strong>Booking Ref:</strong> ${bookingRef}</p>
-          <p><strong>Notes:</strong> ${notes || 'No extra notes'}</p>
-        `
-      });
+    if (resend && clinicEmail) {
+      try {
+        await resend.emails.send({
+          from: `${clinicName} <${resendFromEmail}>`,
+          to: [clinicEmail],
+          replyTo: email,
+          subject: `New dental booking: ${bookingRef}`,
+          html: `
+            <h2>New appointment request</h2>
+            <p><strong>Patient:</strong> ${patientName}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Service:</strong> ${serviceTitle || 'General consultation'}</p>
+            <p><strong>Doctor:</strong> ${doctorName || 'Clinic doctor'}</p>
+            <p><strong>Date:</strong> ${date}</p>
+            <p><strong>Time:</strong> ${timeSlot}</p>
+            <p><strong>Payment Mode:</strong> ${insurance || 'Cash'}</p>
+            <p><strong>Booking Ref:</strong> ${bookingRef}</p>
+            <p><strong>Notes:</strong> ${notes || 'No extra notes'}</p>
+          `
+        });
+      } catch (emailError) {
+        console.warn('Resend booking email failed (booking still saved):', emailError.message);
+      }
     }
 
     res.status(201).json({ ok: true, booking: saved });
@@ -156,20 +168,25 @@ app.post('/api/enquiries', async (req, res) => {
     enquiries.unshift(saved);
     writeData(enquiriesFile, enquiries);
 
-    if (resend && clinicEmail && clinicEmail !== 'hello@yourclinic.com') {
-      await resend.emails.send({
-        from: `Jenny Dental Care <${clinicEmail}>`,
-        to: [clinicEmail],
-        subject: `New enquiry from ${patientName}`,
-        html: `
-          <h2>New clinic enquiry</h2>
-          <p><strong>Name:</strong> ${patientName}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Subject:</strong> ${subject || 'General enquiry'}</p>
-          <p><strong>Message:</strong> ${message}</p>
-        `
-      });
+    if (resend && clinicEmail) {
+      try {
+        await resend.emails.send({
+          from: `${clinicName} <${resendFromEmail}>`,
+          to: [clinicEmail],
+          replyTo: email,
+          subject: `New enquiry from ${patientName}`,
+          html: `
+            <h2>New clinic enquiry</h2>
+            <p><strong>Name:</strong> ${patientName}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            <p><strong>Subject:</strong> ${subject || 'General enquiry'}</p>
+            <p><strong>Message:</strong> ${message}</p>
+          `
+        });
+      } catch (emailError) {
+        console.warn('Resend enquiry email failed (enquiry still saved):', emailError.message);
+      }
     }
 
     res.status(201).json({ ok: true, enquiry: saved });

@@ -15,6 +15,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { canSendEmail, EMAILJS_CONFIG } from '../config/emailConfig';
+import { setupEmailJS } from '../setupEmailJS';
 import { getApiUrl } from '../config/api';
 import { CLINIC_INFO } from '../config/clinicInfo';
 
@@ -68,22 +69,30 @@ export default function ContactSection() {
     }
 
     try {
-      if (canSendEmail() && window.emailjs) {
-        await window.emailjs.send(
-          EMAILJS_CONFIG.serviceId,
-          EMAILJS_CONFIG.enquiryTemplateId,
-          {
-            to_email: EMAILJS_CONFIG.toEmail,
-            to_name: EMAILJS_CONFIG.toName,
-            patient_name: messageRecord.patientName,
-            patient_email: messageRecord.email,
-            patient_phone: messageRecord.phone,
-            enquiry_subject: messageRecord.subject,
-            enquiry_message: messageRecord.message,
-            doctor_name: messageRecord.doctorName
-          },
-          EMAILJS_CONFIG.publicKey
-        );
+      if (canSendEmail()) {
+        if (!window.emailjs) {
+          await setupEmailJS();
+        }
+        if (window.emailjs) {
+          await window.emailjs.send(
+            EMAILJS_CONFIG.serviceId,
+            EMAILJS_CONFIG.enquiryTemplateId,
+            {
+              to_email: EMAILJS_CONFIG.toEmail,
+              to_name: EMAILJS_CONFIG.toName,
+              reply_to: messageRecord.email,
+              patient_name: messageRecord.patientName,
+              patient_email: messageRecord.email,
+              patient_phone: messageRecord.phone,
+              subject: messageRecord.subject,
+              enquiry_subject: messageRecord.subject,
+              message: messageRecord.message,
+              enquiry_message: messageRecord.message,
+              doctor_name: messageRecord.doctorName
+            },
+            EMAILJS_CONFIG.publicKey
+          );
+        }
       }
     } catch (error) {
       console.warn('EmailJS enquiry notification failed, continuing in demo mode.', error);
@@ -198,15 +207,15 @@ export default function ContactSection() {
               <tbody>
                 <tr>
                   <td><strong>Monday - Friday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.weekdays}</td>
+                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.daily}</td>
                 </tr>
                 <tr>
                   <td><strong>Saturday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.saturday}</td>
+                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.daily}</td>
                 </tr>
                 <tr>
                   <td><strong>Sunday</strong></td>
-                  <td style={{ textAlign: 'right', color: 'var(--text-muted)' }}>{CLINIC_INFO.hours.sunday}</td>
+                  <td style={{ textAlign: 'right', color: 'var(--primary)', fontWeight: '600' }}>{CLINIC_INFO.hours.daily}</td>
                 </tr>
               </tbody>
             </table>

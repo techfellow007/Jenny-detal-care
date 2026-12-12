@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, MapPin, Star } from 'lucide-react';
+import { ExternalLink, MapPin, MessageSquarePlus, Star } from 'lucide-react';
 import { CLINIC_INFO } from '../config/clinicInfo';
 
 export default function Testimonials() {
@@ -13,7 +13,7 @@ export default function Testimonials() {
           </div>
           <h2 className="section-title">Reviews on Google</h2>
           <p className="section-subtitle">
-            Read verified patient experiences for {CLINIC_INFO.name} in Indore directly on Google.
+            Read patient experiences or share your own feedback for {CLINIC_INFO.name} in Indore directly on Google.
           </p>
         </div>
 
@@ -26,7 +26,7 @@ export default function Testimonials() {
           <div style={{ fontSize: '1.65rem', fontWeight: '800', fontFamily: 'var(--font-heading)', marginBottom: '0.35rem' }}>
             5.0 Rated Dental Clinic on Google
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '520px', margin: '0 auto 1.5rem auto' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', maxWidth: '540px', margin: '0 auto 1.5rem auto' }}>
             Patients appreciate gentle treatment, clean clinic hygiene, and clear guidance from {CLINIC_INFO.leadDoctor}.
           </p>
 
@@ -39,6 +39,15 @@ export default function Testimonials() {
             >
               <ExternalLink size={16} />
               Read Google Reviews
+            </a>
+            <a
+              className="btn btn-secondary btn-sm"
+              href={CLINIC_INFO.googleWriteReviewUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageSquarePlus size={16} />
+              Write a Review
             </a>
             <a
               className="btn btn-secondary btn-sm"

@@ -4,7 +4,7 @@ export const EMAILJS_CONFIG = {
   publicKey: 'k0n28cpfs5qbZ47MJ',
   bookingTemplateId: 'template_nu6mb9i',
   enquiryTemplateId: 'template_nu6mb9i',
-  toEmail: 'techfellow007@gmail.com',
+  toEmail: 'kaushalypreetidental@gmail.com',
   toName: 'Jenny Dental Care'
 };
 
